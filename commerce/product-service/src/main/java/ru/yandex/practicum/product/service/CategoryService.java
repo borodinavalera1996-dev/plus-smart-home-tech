@@ -1,12 +1,12 @@
 package ru.yandex.practicum.product.service;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.yandex.practicum.product.dto.CategoryDto;
 import ru.yandex.practicum.product.dto.CreateCategoryRequest;
 import ru.yandex.practicum.product.entity.Category;
+import ru.yandex.practicum.product.exception.NotFoundException;
 import ru.yandex.practicum.product.repository.CategoryRepository;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public class CategoryService {
 
     public CategoryDto findById(Long id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Категория с ID " + id + " не найдена"));
+                .orElseThrow(() -> new NotFoundException("Категория с ID " + id + " не найдена"));
         return mapToResponse(category);
     }
 

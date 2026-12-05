@@ -1,6 +1,5 @@
 package ru.yandex.practicum.order.service;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,6 +8,7 @@ import ru.yandex.practicum.order.dto.OrderDto;
 import ru.yandex.practicum.order.dto.OrderItemDto;
 import ru.yandex.practicum.order.entity.Order;
 import ru.yandex.practicum.order.entity.OrderItem;
+import ru.yandex.practicum.order.exception.NotFoundException;
 import ru.yandex.practicum.order.repository.OrderRepository;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public class OrderService {
     public OrderDto getById(Long id) {
         return repository.findWithItemsById(id)
                 .map(this::toDto)
-                .orElseThrow(() -> new EntityNotFoundException("Заказ с id=%d не найден".formatted(id)));
+                .orElseThrow(() -> new NotFoundException("Заказ с id=%d не найден".formatted(id)));
     }
 
     @Transactional(readOnly = true)

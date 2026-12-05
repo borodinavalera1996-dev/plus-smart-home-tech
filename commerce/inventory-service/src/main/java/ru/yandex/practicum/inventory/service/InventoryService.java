@@ -1,6 +1,5 @@
 package ru.yandex.practicum.inventory.service;
 
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.yandex.practicum.inventory.dto.InventoryDto;
@@ -9,6 +8,7 @@ import ru.yandex.practicum.inventory.dto.ReserveResponse;
 import ru.yandex.practicum.inventory.dto.UpdateInventoryRequest;
 import ru.yandex.practicum.inventory.entity.Inventory;
 import ru.yandex.practicum.inventory.exception.InsufficientStockException;
+import ru.yandex.practicum.inventory.exception.NotFoundException;
 import ru.yandex.practicum.inventory.repository.InventoryRepository;
 
 import java.util.List;
@@ -37,7 +37,7 @@ public class InventoryService {
     @Transactional
     public InventoryDto create(UpdateInventoryRequest request) {
         if (repository.existsByProductId(request.productId())) {
-            throw new IllegalStateException(
+            throw new IllegalArgumentException(
                     "Складская запись для товара с productId=%d уже существует".formatted(request.productId())
             );
         }
@@ -75,7 +75,7 @@ public class InventoryService {
 
     private Inventory findInventoryByProductId(Long productId) {
         return repository.findByProductId(productId)
-                .orElseThrow(() -> new EntityNotFoundException(
+                .orElseThrow(() -> new NotFoundException(
                         "Складская запись для товара с productId=%d не найдена".formatted(productId)
                 ));
     }
