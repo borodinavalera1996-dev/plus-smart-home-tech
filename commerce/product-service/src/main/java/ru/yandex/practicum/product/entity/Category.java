@@ -3,8 +3,6 @@ package ru.yandex.practicum.product.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.Objects;
-
 @Entity
 @Table(name = "categories")
 @Getter
