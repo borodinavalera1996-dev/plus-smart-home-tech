@@ -1,8 +1,10 @@
 package ru.yandex.practicum.product.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import ru.yandex.practicum.product.dto.CreateProductRequest;
@@ -13,6 +15,7 @@ import ru.yandex.practicum.product.service.ProductService;
 import java.net.URI;
 import java.util.List;
 
+@Validated
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor
@@ -21,23 +24,23 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<ProductDto>> getAllActiveProducts() {
-        return ResponseEntity.ok(productService.getAllActive());
+    public List<ProductDto> getAllActiveProducts() {
+        return productService.getAllActive();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDto> getProductById(@PathVariable Long id) {
-        return ResponseEntity.ok(productService.getById(id));
+    public ProductDto getProductById(@PathVariable @Positive Long id) {
+        return productService.getById(id);
     }
 
     @GetMapping("/category/{categoryId}")
-    public ResponseEntity<List<ProductDto>> getProductsByCategory(@PathVariable Long categoryId) {
-        return ResponseEntity.ok(productService.getByCategoryId(categoryId));
+    public List<ProductDto> getProductsByCategory(@PathVariable @Positive Long categoryId) {
+        return productService.getByCategoryId(categoryId);
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<ProductDto>> searchProducts(@RequestParam("query") String query) {
-        return ResponseEntity.ok(productService.searchByName(query));
+    public List<ProductDto> searchProducts(@RequestParam("query") String query) {
+        return productService.searchByName(query);
     }
 
     @PostMapping
@@ -54,11 +57,11 @@ public class ProductController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ProductDto> updateProduct(
-            @PathVariable Long id,
+    public ProductDto updateProduct(
+            @PathVariable @Positive Long id,
             @Valid @RequestBody UpdateProductRequest request
     ) {
-        return ResponseEntity.ok(productService.update(id, request));
+        return productService.update(id, request);
     }
 }
 

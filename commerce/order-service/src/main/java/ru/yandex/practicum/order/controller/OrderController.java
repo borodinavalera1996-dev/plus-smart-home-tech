@@ -2,6 +2,7 @@ package ru.yandex.practicum.order.controller;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
@@ -27,7 +28,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
-    public OrderDto getById(@PathVariable Long id) {
+    public OrderDto getById(@PathVariable @Positive Long id) {
         return service.getById(id);
     }
 
